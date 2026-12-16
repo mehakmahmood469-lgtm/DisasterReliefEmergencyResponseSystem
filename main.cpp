@@ -2,6 +2,7 @@
 #include "shared/include/User.h"
 #include "userManagement/include/UserManagement.h"
 #include "disasterIncident/include/Incident.h"
+#include "constants/appConstants.h"
 
 #include <iostream>
 #include <string>
@@ -206,18 +207,18 @@ int main()
     UserManagement users;
     IncidentManagement incidents;
 
-    int nextUserID = 5;
+    int nextUserID = NEXT_USER_ID;
 
     // Demo accounts for testing
-    users.registerUser(1, "admin", "admin123", UserRole::Admin);
+    users.registerUser(FIRST_USER_ID, "admin", "admin123", UserRole::Admin);
 
-    users.registerUser(2, "coordinator", "coord123",
+    users.registerUser(FIRST_USER_ID + 1, "coordinator", "coord123",
                        UserRole::EmergencyCoordinator);
 
-    users.registerUser(3, "volunteer", "vol123",
+    users.registerUser(FIRST_USER_ID + 2, "volunteer", "vol123",
                        UserRole::Volunteer);
 
-    users.registerUser(4, "officer", "off123",
+    users.registerUser(FIRST_USER_ID + 3, "officer", "off123",
                        UserRole::ReliefOfficer);
 
     int choice;
